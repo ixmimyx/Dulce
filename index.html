@@ -164,12 +164,13 @@
   @media (min-width: 768px) { .floating-symbols { display: block; } }
   .sym-float { position: absolute; color: var(--accent); }
   .sym-1 { left: 4%; top: 28%; opacity: 0.55; animation: driftAlt 8.6s ease-in-out -1.5s infinite; }
-  .sym-2 { right: 4.5%; top: 34%; opacity: 0.5; animation: gentleFloat 7.8s ease-in-out -2.4s infinite; }
+  .sym-2 { right: 8.5%; top: 26%; opacity: 0.5; animation: gentleFloat 7.8s ease-in-out -2.4s infinite; }
   .sym-3 { left: 3.5%; bottom: 22%; opacity: 0.5; animation: gentleFloat 6.5s ease-in-out infinite; }
-  .sym-4 { right: 5%; bottom: 26%; opacity: 0.6; animation: softGlow 4.2s ease-in-out infinite; }
+  .sym-4 { right: 8.5%; bottom: 22%; opacity: 0.6; animation: softGlow 4.2s ease-in-out infinite; }
 
-  main { position: relative; z-index: 10; padding-top: 48px; }
-  @media (min-width: 640px) { main { padding-top: 56px; } }
+  main { position: relative; z-index: 10; padding-top: 48px; padding-right: 52px; }
+  @media (min-width: 640px) { main { padding-top: 56px; padding-right: 64px; } }
+  @media (min-width: 1280px) { main { padding-right: 0; } }
 
   /* Controls directly on the page (no bar / no frame) */
   .controls {
@@ -255,15 +256,14 @@
   .card-wrap { width: calc(50% - 8px); max-width: 235px; }
   @media (min-width: 640px) { .card-wrap { width: 215px; } }
   @media (min-width: 768px) { .card-wrap { width: 230px; } }
-  .card-wrap.single { width: 100%; max-width: 300px; }
-  @media (min-width: 640px) { .card-wrap.single { width: 290px; } }
-  .card { display: flex; flex-direction: column; align-items: center; text-align: center; }
-  .card-btn { width: 100%; border: none; background: transparent; padding: 0; cursor: pointer; display: block; }
-  .card-btn .shimmer-frame { aspect-ratio: 1 / 1; }
-  .card-meta { margin-top: 12px; display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .card-wrap.single { width: 100%; max-width: 340px; height: 100%; margin: 0 auto; }
+  @media (min-width: 768px) { .card-wrap.single { max-width: none; } }
+  .card { display: flex; flex-direction: column; align-items: center; text-align: center; height: 100%; }
+  .card-btn { width: 100%; flex: 1; border: none; background: transparent; padding: 0; cursor: pointer; display: block; }
+  .card-btn .shimmer-frame { aspect-ratio: 1 / 1; height: 100%; }
+  .card-meta { margin-top: 10px; display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
   .card-meta svg { color: var(--accent); }
-  .card-title { font-size: 1.18rem; font-weight: 500; margin-top: 2px; color: var(--text-primary); }
-  .card-note { font-size: 0.94rem; font-style: italic; color: var(--text-secondary); margin-top: 2px; line-height: 1.35; }
+  .card-title-inline { font-size: 0.9rem; font-weight: 500; color: var(--text-primary); }
 
   /* Slideshow + Friends */
   .slide-grid { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: stretch; }
@@ -323,14 +323,43 @@
   .friend-name { font-size: 11.5px; font-weight: 500; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
   .friend-sub { font-size: 9.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; line-height: 1.2; }
 
-  /* Social Icons */
-  .social-row { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
-  .social-btn { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--accent); border-color: rgba(var(--accent-rgb), 0.42); text-decoration: none; }
+  /* Persistent floating Social Icons dock on the right side */
+  .social-row {
+    position: fixed; right: 8px; top: 50%; transform: translateY(-50%); z-index: 30;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 6px; border-radius: 999px; border: 1px solid rgba(var(--accent-rgb), 0.35);
+    background-color: var(--bg-elevated); backdrop-filter: blur(12px);
+    box-shadow: 0 14px 36px -14px rgba(var(--accent-rgb), 0.45);
+  }
+  @media (min-width: 640px) { .social-row { right: 14px; gap: 8px; padding: 8px; } }
+  @media (min-width: 1024px) { .social-row { right: 20px; } }
+  .social-btn {
+    position: relative; overflow: hidden; width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; text-decoration: none;
+    color: var(--accent); border: 1px solid rgba(var(--accent-rgb), 0.45);
+    background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.16) 0%, var(--bg-elevated) 52%, rgba(var(--accent-rgb), 0.08) 100%);
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease, box-shadow 220ms ease, background 220ms ease, color 220ms ease;
+  }
+  .social-btn::after {
+    content: ''; position: absolute; inset: -2px; width: 60%; pointer-events: none; opacity: 0;
+    background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.72) 50%, transparent 100%);
+    transform: translateX(-160%) skewX(-22deg);
+  }
+  .social-btn:hover, .social-btn:focus-visible {
+    transform: scale(1.12) translateX(-2px);
+    border-color: var(--accent-bright);
+    background: linear-gradient(135deg, var(--grad-start) 0%, var(--grad-end) 100%);
+    color: var(--accent-contrast);
+    box-shadow: 0 0 22px 0 rgba(var(--accent-rgb), 0.72), 0 6px 16px -4px rgba(var(--accent-rgb), 0.55), inset 0 1px 1px rgba(255,255,255,0.65);
+  }
+  .social-btn:hover::after, .social-btn:focus-visible::after { animation: sheenSweep 0.68s cubic-bezier(0.16, 1, 0.3, 1); opacity: 1; }
+  @media (min-width: 640px) { .social-btn { width: 36px; height: 36px; } }
 
-  /* Music Player */
-  section.music-wrap { max-width: 768px; margin: 0 auto; padding: 32px 16px; }
+  /* Music Player (embedded beside featured beach photo) */
+  .music-frame { height: 100%; }
   .music-card {
-    position: relative; z-index: 1; border-radius: 14.5px; padding: 16px;
+    position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; justify-content: space-between;
+    border-radius: 14.5px; padding: 16px;
     background: linear-gradient(145deg, var(--bg-surface) 0%, rgba(var(--accent-rgb), 0.09) 100%);
     background-color: var(--bg-surface);
   }
@@ -456,6 +485,8 @@
   <div class="sym-float sym-4" id="sym-st"></div>
 </div>
 
+<nav class="social-row" id="social-row" aria-label="Redes sociales"></nav>
+
 <main>
   <div class="controls">
     <div class="ctrl-group" role="group" aria-label="Modo">
@@ -471,15 +502,58 @@
     <h1 class="font-script hero-title">DuLce</h1>
     <p class="font-editorial hero-sub">DuLce29 &middot; 288654955</p>
     <div class="hero-divider" aria-hidden="true"><span class="line"></span><span id="hero-heart"></span><span class="line"></span></div>
-    <nav class="social-row" id="social-row" aria-label="Redes sociales"></nav>
   </section>
 
   <section class="wrap" id="gallery" aria-label="La Galería">
-    <div class="sec-head scroll-reveal">
-      <h2 class="font-editorial sec-title" id="gallery-title"></h2>
-      <p class="sec-sub" id="gallery-sub"></p>
+    <div class="slide-grid">
+      <div id="gallery-grid"></div>
+      <div class="scroll-reveal scroll-reveal-right" id="music" aria-label="Música">
+        <div class="shimmer-frame reverse music-frame">
+          <div class="music-card">
+            <div>
+              <div class="music-head">
+                <div class="music-head-left">
+                  <div class="music-icon-badge" id="music-badge" aria-hidden="true"></div>
+                  <h3 class="font-editorial friends-title" id="music-title"></h3>
+                </div>
+                <span class="friends-count" id="music-count"></span>
+              </div>
+              <div class="music-now">
+                <div class="music-meta-row">
+                  <div class="eq-box" id="eq-box" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>
+                  <div style="min-width:0">
+                    <div class="font-editorial music-track-title" id="m-title"></div>
+                    <div class="music-track-sub" id="m-sub"></div>
+                  </div>
+                </div>
+                <div class="music-ctrls">
+                  <div class="music-trans">
+                    <button type="button" class="m-btn" id="m-prev" aria-label="Pista anterior"></button>
+                    <button type="button" class="m-btn m-play" id="m-play" aria-label="Reproducir"></button>
+                    <button type="button" class="m-btn" id="m-next" aria-label="Siguiente pista"></button>
+                  </div>
+                  <div class="music-vol">
+                    <button type="button" class="m-mute" id="m-mute" aria-label="Silenciar"></button>
+                    <input type="range" min="0" max="1" step="0.05" value="0.75" class="music-range" id="m-vol" aria-label="Volumen" />
+                  </div>
+                </div>
+              </div>
+              <audio id="m-audio" preload="metadata"></audio>
+              <p class="music-err" id="m-err" role="status"></p>
+              <div class="music-prog">
+                <span class="music-time" id="m-cur">00:00</span>
+                <div class="prog-track">
+                  <div class="prog-fill" id="m-fill"></div>
+                  <input type="range" min="0" max="60" step="0.5" value="0" class="prog-input" id="m-seek" aria-label="Progreso" />
+                </div>
+                <span class="music-time right" id="m-dur">00:00</span>
+              </div>
+            </div>
+            <div class="tracks-grid" id="tracks-grid"></div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="gallery-grid" id="gallery-grid"></div>
   </section>
 
   <section class="wrap" id="slideshow" aria-label="Amigos">
@@ -508,53 +582,6 @@
             </div>
             <div class="friends-grid" id="friends-grid"></div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="music-wrap" id="music" aria-label="Música">
-    <div class="scroll-reveal scroll-reveal-pop">
-      <div class="shimmer-frame reverse">
-        <div class="music-card">
-          <div class="music-head">
-            <div class="music-head-left">
-              <div class="music-icon-badge" id="music-badge" aria-hidden="true"></div>
-              <h3 class="font-editorial friends-title" id="music-title"></h3>
-            </div>
-            <span class="friends-count" id="music-count"></span>
-          </div>
-          <div class="music-now">
-            <div class="music-meta-row">
-              <div class="eq-box" id="eq-box" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>
-              <div style="min-width:0">
-                <div class="font-editorial music-track-title" id="m-title"></div>
-                <div class="music-track-sub" id="m-sub"></div>
-              </div>
-            </div>
-            <div class="music-ctrls">
-              <div class="music-trans">
-                <button type="button" class="m-btn" id="m-prev" aria-label="Pista anterior"></button>
-                <button type="button" class="m-btn m-play" id="m-play" aria-label="Reproducir"></button>
-                <button type="button" class="m-btn" id="m-next" aria-label="Siguiente pista"></button>
-              </div>
-              <div class="music-vol">
-                <button type="button" class="m-mute" id="m-mute" aria-label="Silenciar"></button>
-                <input type="range" min="0" max="1" step="0.05" value="0.7" class="music-range" id="m-vol" aria-label="Volumen" />
-              </div>
-            </div>
-          </div>
-          <audio id="m-audio" preload="metadata"></audio>
-          <p class="music-err" id="m-err" role="status"></p>
-          <div class="music-prog">
-            <span class="music-time" id="m-cur">00:00</span>
-            <div class="prog-track">
-              <div class="prog-fill" id="m-fill"></div>
-              <input type="range" min="0" max="60" step="0.5" value="0" class="prog-input" id="m-seek" aria-label="Progreso" />
-            </div>
-            <span class="music-time right" id="m-dur">00:00</span>
-          </div>
-          <div class="tracks-grid" id="tracks-grid"></div>
         </div>
       </div>
     </div>
@@ -634,8 +661,6 @@
   document.getElementById('friends-heart').innerHTML = SVGS.heart(13);
   document.getElementById('btn-light').innerHTML = SVGS.sun(13)+'<span>'+esc(COPY.modeLight)+'</span>';
   document.getElementById('btn-night').innerHTML = SVGS.moonStar(13)+'<span>'+esc(COPY.modeNight)+'</span>';
-  document.getElementById('gallery-title').textContent = COPY.galleryTitle;
-  document.getElementById('gallery-sub').textContent = COPY.gallerySubtitle;
   document.getElementById('notes-title').textContent = COPY.notesTitle;
   document.getElementById('notes-sub').textContent = COPY.notesSubtitle;
   document.getElementById('friends-title').textContent = COPY.friendsTitle;
@@ -651,9 +676,9 @@
   function renderSocials(){
     const sr = document.getElementById('social-row');
     sr.innerHTML = '';
-    DATA.socials.forEach(s => {
+    DATA.socials.forEach((s) => {
       const a = document.createElement('a');
-      a.className = 'friend-slot social-btn';
+      a.className = 'social-btn';
       a.href = s.href;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
@@ -706,7 +731,7 @@
     g.innerHTML = '';
     const p = DATA.photos[featuredIdx];
     const wrap = document.createElement('div');
-    wrap.className = 'card-wrap single scroll-reveal scroll-reveal-pop';
+    wrap.className = 'card-wrap single scroll-reveal scroll-reveal-left';
     wrap.innerHTML =
       '<article class="card">' +
         '<button type="button" class="card-btn" aria-label="'+esc(p.title)+'">' +
@@ -716,9 +741,7 @@
             '</div></div>' +
           '</div>' +
         '</button>' +
-        '<div class="card-meta">'+SVGS[p.accentSymbol](12)+'<span>01</span><span>&middot;</span><span>'+esc(p.moment)+'</span></div>' +
-        '<h3 class="font-editorial card-title">'+esc(p.title)+'</h3>' +
-        '<p class="font-editorial card-note">'+esc(p.note)+'</p>' +
+        '<div class="card-meta">'+SVGS[p.accentSymbol](12)+'<span>'+esc(p.moment)+'</span><span>&middot;</span><span class="font-editorial card-title-inline">'+esc(p.title)+'</span></div>' +
       '</article>';
     wrap.querySelector('.card-btn').onclick = () => { lbIdx = featuredIdx; openLightbox(); };
     g.appendChild(wrap);
