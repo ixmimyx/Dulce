@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-theme="lavender" data-mode="night">
+<html lang="es" data-theme="gold" data-mode="night">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -168,43 +168,51 @@
   .sym-3 { left: 3.5%; bottom: 22%; opacity: 0.5; animation: gentleFloat 6.5s ease-in-out infinite; }
   .sym-4 { right: 8.5%; bottom: 22%; opacity: 0.6; animation: softGlow 4.2s ease-in-out infinite; }
 
-  main { position: relative; z-index: 10; padding-top: 48px; padding-right: 52px; }
-  @media (min-width: 640px) { main { padding-top: 56px; padding-right: 64px; } }
+  main { position: relative; z-index: 10; padding-top: 28px; padding-right: 52px; }
+  @media (min-width: 640px) { main { padding-top: 32px; padding-right: 64px; } }
   @media (min-width: 1280px) { main { padding-right: 0; } }
 
-  /* Controls directly on the page (no bar / no frame) */
-  .controls {
-    max-width: 900px; margin: 0 auto; padding: 0 16px 20px;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 20px;
+  /* Right-side persistent floating dock (lowered, balanced & never clips TikTok) */
+  .side-dock {
+    position: fixed; right: 6px; bottom: 12px; z-index: 30;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    max-height: calc(100dvh - 16px); overflow-y: auto; scrollbar-width: none; padding: 8px 6px;
   }
-  @media (min-width: 640px) { .controls { padding-bottom: 24px; } }
-  .ctrl-group { display: flex; align-items: center; gap: 6px; }
-  .ctrl-sep { display: none; width: 1px; height: 16px; background: var(--border-strong); opacity: 0.5; }
-  @media (min-width: 640px) { .ctrl-sep { display: block; } }
+  .side-dock::-webkit-scrollbar { display: none; }
+  @media (min-width: 640px) { .side-dock { right: 12px; bottom: 16px; } }
+  @media (min-width: 1024px) { .side-dock { right: 16px; bottom: 20px; } }
+  .dock-pill {
+    display: flex; flex-shrink: 0; flex-direction: column; align-items: center; gap: 4px;
+    padding: 6px; border-radius: 999px; border: 1px solid rgba(var(--accent-rgb), 0.35);
+    background-color: var(--bg-elevated); backdrop-filter: blur(12px);
+    box-shadow: 0 14px 36px -14px rgba(var(--accent-rgb), 0.45);
+  }
+  .ctrl-group { display: flex; flex-shrink: 0; flex-direction: column; align-items: center; gap: 4px; }
+  .ctrl-sep { width: 16px; height: 1px; margin: 2px 0; flex-shrink: 0; background: var(--border-strong); opacity: 0.45; }
   .btn-pill {
-    height: 32px; padding: 0 12px; border-radius: 999px; border: none; background: transparent;
-    color: var(--text-secondary); font: 500 12px/1 'DM Sans', sans-serif; cursor: pointer;
-    display: inline-flex; align-items: center; gap: 6px; transition: all 200ms ease; white-space: nowrap;
+    width: 28px; height: 28px; flex-shrink: 0; padding: 0; border-radius: 50%; border: none; background: transparent;
+    color: var(--text-secondary); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; transition: all 200ms ease;
   }
-  .btn-pill:hover { color: var(--text-primary); }
+  .btn-pill:hover { color: var(--text-primary); background: rgba(var(--accent-rgb), 0.14); }
   .btn-pill.active {
     background: linear-gradient(135deg, var(--grad-start) 0%, var(--grad-end) 100%);
     color: var(--accent-contrast);
     box-shadow: 0 6px 18px -6px rgba(var(--accent-rgb), 0.65);
   }
 
-  .swatches { display: flex; align-items: center; gap: 10px; }
+  .swatches { display: flex; flex-shrink: 0; flex-direction: column; align-items: center; gap: 6px; }
   .swatch {
-    width: 24px; height: 24px; border-radius: 50%; border: none; cursor: pointer; opacity: 0.82;
+    width: 16px; height: 16px; flex-shrink: 0; border-radius: 50%; border: none; cursor: pointer; opacity: 0.82;
     box-shadow: 0 0 0 1px var(--border-subtle); transition: transform 200ms ease, box-shadow 200ms ease, opacity 200ms ease;
   }
   .swatch:hover { transform: scale(1.1); opacity: 1; }
-  .swatch.active { opacity: 1; transform: scale(1.2); box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 3.5px var(--accent); }
+  .swatch.active { opacity: 1; transform: scale(1.15); box-shadow: 0 0 0 1.5px var(--bg-canvas), 0 0 0 3px var(--accent); }
 
   /* Hero */
-  .hero { max-width: 760px; margin: 0 auto; padding: 12px 16px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; }
-  @media (min-width: 640px) { .hero { padding: 16px 24px 28px; } }
-  .hero-ornament { display: flex; align-items: center; gap: 10px; color: var(--accent); opacity: 0.9; margin-bottom: 16px; }
+  .hero { max-width: 760px; margin: 0 auto; padding: 0 16px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  @media (min-width: 640px) { .hero { padding: 0 24px 24px; } }
+  .hero-ornament { display: flex; align-items: center; gap: 10px; color: var(--accent); opacity: 0.9; margin-bottom: 8px; }
   .hero-title {
     display: inline-block; overflow: visible; font-size: clamp(3.6rem, 11vw, 5.8rem);
     line-height: 1.38; padding: 0.16em 0.28em; user-select: none;
@@ -258,9 +266,10 @@
   @media (min-width: 768px) { .card-wrap { width: 230px; } }
   .card-wrap.single { width: 100%; max-width: 340px; height: 100%; margin: 0 auto; }
   @media (min-width: 768px) { .card-wrap.single { max-width: none; } }
-  .card { display: flex; flex-direction: column; align-items: center; text-align: center; height: 100%; }
-  .card-btn { width: 100%; flex: 1; border: none; background: transparent; padding: 0; cursor: pointer; display: block; }
-  .card-btn .shimmer-frame { aspect-ratio: 1 / 1; height: 100%; }
+  .card { display: block; height: 100%; }
+  .card-btn { display: block; width: 100%; height: 100%; border: none; background: transparent; padding: 0; cursor: pointer; }
+  .card-btn .shimmer-frame { height: 100%; }
+  .card-btn .shimmer-media { aspect-ratio: 1 / 1; height: 100%; width: 100%; }
   .card-meta { margin-top: 10px; display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
   .card-meta svg { color: var(--accent); }
   .card-title-inline { font-size: 0.9rem; font-weight: 500; color: var(--text-primary); }
@@ -323,23 +332,21 @@
   .friend-name { font-size: 11.5px; font-weight: 500; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
   .friend-sub { font-size: 9.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; line-height: 1.2; }
 
-  /* Persistent floating Social Icons dock on the right side */
+  /* Persistent floating Social Icons dock (stacked inside .side-dock) */
   .social-row {
-    position: fixed; right: 8px; top: 50%; transform: translateY(-50%); z-index: 30;
-    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    display: flex; flex-shrink: 0; flex-direction: column; align-items: center; gap: 6px;
     padding: 6px; border-radius: 999px; border: 1px solid rgba(var(--accent-rgb), 0.35);
     background-color: var(--bg-elevated); backdrop-filter: blur(12px);
     box-shadow: 0 14px 36px -14px rgba(var(--accent-rgb), 0.45);
   }
-  @media (min-width: 640px) { .social-row { right: 14px; gap: 8px; padding: 8px; } }
-  @media (min-width: 1024px) { .social-row { right: 20px; } }
   .social-btn {
-    position: relative; overflow: hidden; width: 32px; height: 32px; border-radius: 50%;
+    position: relative; overflow: hidden; width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%;
     display: flex; align-items: center; justify-content: center; text-decoration: none;
     color: var(--accent); border: 1px solid rgba(var(--accent-rgb), 0.45);
     background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.16) 0%, var(--bg-elevated) 52%, rgba(var(--accent-rgb), 0.08) 100%);
     transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease, box-shadow 220ms ease, background 220ms ease, color 220ms ease;
   }
+  .social-btn svg { width: 14px; height: 14px; }
   .social-btn::after {
     content: ''; position: absolute; inset: -2px; width: 60%; pointer-events: none; opacity: 0;
     background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.72) 50%, transparent 100%);
@@ -353,17 +360,17 @@
     box-shadow: 0 0 22px 0 rgba(var(--accent-rgb), 0.72), 0 6px 16px -4px rgba(var(--accent-rgb), 0.55), inset 0 1px 1px rgba(255,255,255,0.65);
   }
   .social-btn:hover::after, .social-btn:focus-visible::after { animation: sheenSweep 0.68s cubic-bezier(0.16, 1, 0.3, 1); opacity: 1; }
-  @media (min-width: 640px) { .social-btn { width: 36px; height: 36px; } }
+  @media (min-width: 640px) { .social-btn { width: 30px; height: 30px; } }
 
   /* Music Player (embedded beside featured beach photo) */
   .music-frame { height: 100%; }
   .music-card {
-    position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; justify-content: space-between;
-    border-radius: 14.5px; padding: 16px;
+    position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column;
+    border-radius: 14.5px; padding: 14px;
     background: linear-gradient(145deg, var(--bg-surface) 0%, rgba(var(--accent-rgb), 0.09) 100%);
     background-color: var(--bg-surface);
   }
-  @media (min-width: 640px) { .music-card { padding: 20px; } }
+  @media (min-width: 640px) { .music-card { padding: 16px; } }
   .music-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(var(--accent-rgb), 0.28); padding-bottom: 10px; margin-bottom: 14px; gap: 10px; }
   .music-head-left { display: flex; align-items: center; gap: 8px; }
   .music-icon-badge { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--accent); background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.28) 0%, rgba(var(--accent-rgb), 0.1) 100%); }
@@ -399,9 +406,9 @@
   .prog-track { position: relative; flex: 1; height: 6px; border-radius: 999px; background: rgba(var(--accent-rgb), 0.2); overflow: hidden; }
   .prog-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--grad-start) 0%, var(--grad-end) 100%); transition: width 200ms linear; }
   .prog-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-  .tracks-grid { margin-top: 14px; display: grid; grid-template-columns: 1fr; gap: 6px; }
+  .tracks-grid { margin-top: 12px; display: grid; flex: 1; grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: 8px; }
   @media (min-width: 640px) { .tracks-grid { grid-template-columns: repeat(2, 1fr); } }
-  .track-slot { width: 100%; padding: 8px 10px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
+  .track-slot { width: 100%; height: 100%; padding: 10px 12px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
   .track-slot.active { border-color: var(--accent); background-color: rgba(var(--accent-rgb), 0.14); }
   .track-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .track-num { width: 20px; height: 20px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 500; font-variant-numeric: tabular-nums; background: rgba(var(--accent-rgb), 0.16); color: var(--accent); }
@@ -485,18 +492,19 @@
   <div class="sym-float sym-4" id="sym-st"></div>
 </div>
 
-<nav class="social-row" id="social-row" aria-label="Redes sociales"></nav>
-
-<main>
-  <div class="controls">
+<aside class="side-dock" aria-label="Elige una paleta (6 colores)">
+  <div class="dock-pill">
     <div class="ctrl-group" role="group" aria-label="Modo">
-      <button type="button" class="btn-pill" id="btn-light"></button>
-      <button type="button" class="btn-pill" id="btn-night"></button>
+      <button type="button" class="btn-pill" id="btn-light" title="Luz" aria-label="Luz"></button>
+      <button type="button" class="btn-pill" id="btn-night" title="Noche" aria-label="Noche"></button>
     </div>
     <span class="ctrl-sep" aria-hidden="true"></span>
     <div class="swatches" id="swatch-row" role="group" aria-label="Elige una paleta (6 colores)"></div>
   </div>
+  <nav class="social-row" id="social-row" aria-label="Redes sociales"></nav>
+</aside>
 
+<main>
   <section class="hero">
     <div class="hero-ornament" id="hero-ornament" aria-hidden="true"></div>
     <h1 class="font-script hero-title">DuLce</h1>
@@ -615,7 +623,7 @@
   </div>
 </div>
 
-<script id="dulce-data" type="application/json">{"photos":[{"id":"crimson-garden","src":"./assets/aistudio/nTB0tb3RFh7t_8e5e660e.webp","alt":"Retrato de DuLce con vestido rojo bajo la luz dorada de la tarde","title":"Tarde Dorada","note":"La calidez se queda suavemente donde tu sonrisa decide detenerse.","moment":"Sol y Seda","objectPosition":"50% 24%","frameVariant":"default","accentSymbol":"butterfly"},{"id":"ocean-horizon","src":"./assets/aistudio/5D2DxBqMccfb_460ffc7a.webp","alt":"DuLce junto al acantilado mirando el horizonte azul del mar","title":"Horizonte Sereno","note":"Entre la brisa del mar y el cielo, cada pensamiento tranquilo encuentra su hogar.","moment":"Junto al Agua","objectPosition":"56% 28%","frameVariant":"reverse","accentSymbol":"heart"},{"id":"soft-kiss","src":"./assets/aistudio/As7PIBDaaY1O_81d6b77d.webp","alt":"Primer plano de DuLce enviando un beso suave","title":"Gracia Susurrada","note":"Una mirada tierna puede decir lo que mil cartas nunca podrían.","moment":"Luz Suave","objectPosition":"50% 26%","frameVariant":"slow","accentSymbol":"heart"},{"id":"bridge-waters","src":"./assets/aistudio/CIUUiFnPITI2_79db5076.webp","alt":"DuLce sonriendo sobre un puente de madera junto a un lago tranquilo","title":"Aguas en Calma","note":"La paz florece naturalmente en el ritmo dulce de un día sin prisa.","moment":"Puente del Jardín","objectPosition":"50% 24%","frameVariant":"default","accentSymbol":"butterfly"},{"id":"ivory-morning","src":"./assets/aistudio/erKkAqtiTl1X_d3806420.webp","alt":"Retrato de DuLce con blusa blanca suave de hombros descubiertos","title":"Marfil Suave","note":"Como aire de mañana entre encajes: serena, natural y luminosa.","moment":"Calma Matinal","objectPosition":"50% 22%","frameVariant":"reverse","accentSymbol":"star"}],"featuredPhotoId":"ocean-horizon","notes":[{"id":"note-1","quote":"Guarda un poco de ternura en tu paso, un destello en la memoria, y deja que la belleza llegue en silencio.","caption":"Primera Nota","symbol":"butterfly"},{"id":"note-2","quote":"No todo lo hermoso pide hacer ruido; algunas luces brillan como la luna sobre el agua quieta.","caption":"Segunda Nota","symbol":"moon"},{"id":"note-3","quote":"Ser recordada con cariño, en luz tibia y tiempo sereno, es la poesía más dulce de todas.","caption":"Tercera Nota","symbol":"heart"}],"friends":[{"id":"virtual","name":"Virtual","handle":"TODOViRTUAL","userId":"1506270786"},{"id":"mazizo","name":"Mazizo","handle":"Mazizoforever1","userId":"172739072"},{"id":"leo","name":"Leo"},{"id":"yaser","name":"Yaser","handle":"iiYasseRii","userId":"367629158"},{"id":"diabola","name":"Diabola"},{"id":"vals","name":"Vals","handle":"VALS","userId":"56788"},{"id":"viber","name":"Viber","handle":"Viber","userId":"400100633"},{"id":"ade","name":"Ade","handle":"iAde","userId":"22M"},{"id":"bigboss","name":"Bigboss","handle":"BigB","userId":"1557719542"},{"id":"cupim","name":"Cupim","handle":"Cupim","userId":"11011"},{"id":"lion","name":"Lion","handle":"Lion","userId":"17767"},{"id":"matt","name":"Matt"},{"id":"stifler","name":"Stifler","handle":"Stif","userId":"344107857"},{"id":"cheesse","name":"Cheesse","handle":"CheeseOnToast","userId":"2197000"}],"tracks":[{"id":"track-1","title":"Celia Jiménez — Tema 3","artist":"Celia Jiménez · 2021","durationSec":312,"src":"./assets/aistudio/celia_jim_nez_2021_tema_3_0dc32f4b.mp3"},{"id":"track-2","title":"Castillos de Arena","artist":"Canción","durationSec":139,"src":"./assets/aistudio/castillos_de_arena_5dd5d697.mp3"},{"id":"track-3","title":"Mujer de Mi Tierra","artist":"Pasodoble 2026","durationSec":226,"src":"./assets/aistudio/Mujer_de_Mi_Tierra__Pasodoble_2026__ad7d1057.mp3"},{"id":"track-4","title":"Nunca Es Suficiente","artist":"Canción","durationSec":261,"src":"./assets/aistudio/nunca_es_suficiente_b39a5560.mp3"},{"id":"track-5","title":"Celia Jiménez — Telde 2025","artist":"Teatro Juan Ramón Jiménez","durationSec":225,"src":"./assets/aistudio/Celia_Jim_nez_Teatro_Municipal_Juan_Ram_n_Jim_nez_Telde_2025_ba470e88.mp3"},{"id":"track-6","title":"10 de Febrero de 2025","artist":"Canción","durationSec":226,"src":"./assets/aistudio/10_de_febrero_de_2025_5b8aadc8.mp3"}],"socials":[{"id":"facebook","label":"Facebook · DJ Amor Dulce","href":"https://www.facebook.com/djamordulce/"},{"id":"facebook","label":"Facebook · Radio Fusion","href":"https://www.facebook.com/radiofusionn1/"},{"id":"youtube","label":"YouTube · DJ Amor Dulce","href":"https://www.youtube.com/@djamordulce/videos"},{"id":"googleplay","label":"Google Play · Radio Fusion","href":"https://play.google.com/store/apps/details?id=r.fusion1&hl=es_419"},{"id":"tiktok","label":"TikTok · @turadio8","href":"https://www.tiktok.com/@turadio8"}],"palettes":[{"id":"rose","name":"Rosa Suave","swatch":"#d94d78","secondary":"#ffabc3","particleRgb":"248, 128, 166"},{"id":"gold","name":"Champán","swatch":"#cc881e","secondary":"#ffe28f","particleRgb":"242, 194, 86"},{"id":"lavender","name":"Bruma Lavanda","swatch":"#8442db","secondary":"#dbbaff","particleRgb":"198, 146, 255"},{"id":"azure","name":"Azul Perla","swatch":"#1c7ccc","secondary":"#94d6ff","particleRgb":"104, 196, 255"},{"id":"crimson","name":"Vino Terciopelo","swatch":"#c92649","secondary":"#ff8da4","particleRgb":"244, 102, 134"},{"id":"sage","name":"Salvia Lunar","swatch":"#228a68","secondary":"#86ebc9","particleRgb":"106, 224, 186"}],"copy":{"pageTitle":"DuLce — Galería de Fotos","colorsHeading":"Elige una paleta (6 colores)","modeLight":"Luz","modeNight":"Noche","galleryTitle":"La Galería","gallerySubtitle":"Un momento enmarcado en luz tranquila","prevSlide":"Anterior","nextSlide":"Siguiente","closeViewer":"Cerrar visor","notesTitle":"Notas Suaves","notesSubtitle":"Frases tranquilas reunidas junto a los marcos","saveHtml":"Guardar HTML","savingHtml":"Guardando...","saveZip":"Descargar ZIP","savingZip":"Preparando ZIP...","friendsTitle":"Amigos","friendsSubtitle":"Círculo especial","musicTitle":"Música","musicSubtitle":"Lista de canciones","playMusic":"Reproducir","pauseMusic":"Pausar","prevTrack":"Pista anterior","nextTrack":"Siguiente pista","muteMusic":"Silenciar","unmuteMusic":"Activar sonido","socialLabel":"Redes sociales"},"initialTheme":"lavender","initialMode":"night"}</script>
+<script id="dulce-data" type="application/json">{"photos":[{"id":"crimson-garden","src":"./assets/aistudio/nTB0tb3RFh7t_8e5e660e.webp","alt":"Retrato de DuLce con vestido rojo bajo la luz dorada de la tarde","title":"Tarde Dorada","note":"La calidez se queda suavemente donde tu sonrisa decide detenerse.","moment":"Sol y Seda","objectPosition":"50% 24%","frameVariant":"default","accentSymbol":"butterfly"},{"id":"ocean-horizon","src":"./assets/aistudio/5D2DxBqMccfb_460ffc7a.webp","alt":"DuLce junto al acantilado mirando el horizonte azul del mar","title":"Horizonte Sereno","note":"Entre la brisa del mar y el cielo, cada pensamiento tranquilo encuentra su hogar.","moment":"Junto al Agua","objectPosition":"56% 28%","frameVariant":"reverse","accentSymbol":"heart"},{"id":"soft-kiss","src":"./assets/aistudio/As7PIBDaaY1O_81d6b77d.webp","alt":"Primer plano de DuLce enviando un beso suave","title":"Gracia Susurrada","note":"Una mirada tierna puede decir lo que mil cartas nunca podrían.","moment":"Luz Suave","objectPosition":"50% 26%","frameVariant":"slow","accentSymbol":"heart"},{"id":"bridge-waters","src":"./assets/aistudio/CIUUiFnPITI2_79db5076.webp","alt":"DuLce sonriendo sobre un puente de madera junto a un lago tranquilo","title":"Aguas en Calma","note":"La paz florece naturalmente en el ritmo dulce de un día sin prisa.","moment":"Puente del Jardín","objectPosition":"50% 24%","frameVariant":"default","accentSymbol":"butterfly"},{"id":"ivory-morning","src":"./assets/aistudio/erKkAqtiTl1X_d3806420.webp","alt":"Retrato de DuLce con blusa blanca suave de hombros descubiertos","title":"Marfil Suave","note":"Como aire de mañana entre encajes: serena, natural y luminosa.","moment":"Calma Matinal","objectPosition":"50% 22%","frameVariant":"reverse","accentSymbol":"star"}],"featuredPhotoId":"ocean-horizon","notes":[{"id":"note-1","quote":"Guarda un poco de ternura en tu paso, un destello en la memoria, y deja que la belleza llegue en silencio.","caption":"Primera Nota","symbol":"butterfly"},{"id":"note-2","quote":"No todo lo hermoso pide hacer ruido; algunas luces brillan como la luna sobre el agua quieta.","caption":"Segunda Nota","symbol":"moon"},{"id":"note-3","quote":"Ser recordada con cariño, en luz tibia y tiempo sereno, es la poesía más dulce de todas.","caption":"Tercera Nota","symbol":"heart"}],"friends":[{"id":"virtual","name":"Virtual","handle":"TODOViRTUAL","userId":"1506270786"},{"id":"mazizo","name":"Mazizo","handle":"Mazizoforever1","userId":"172739072"},{"id":"leo","name":"Leo"},{"id":"yaser","name":"Yaser","handle":"iiYasseRii","userId":"367629158"},{"id":"diabola","name":"Diabola"},{"id":"vals","name":"Vals","handle":"VALS","userId":"56788"},{"id":"viber","name":"Viber","handle":"Viber","userId":"400100633"},{"id":"ade","name":"Ade","handle":"iAde","userId":"22M"},{"id":"bigboss","name":"Bigboss","handle":"BigB","userId":"1557719542"},{"id":"cupim","name":"Cupim","handle":"Cupim","userId":"11011"},{"id":"lion","name":"Lion","handle":"Lion","userId":"17767"},{"id":"matt","name":"Matt"},{"id":"stifler","name":"Stifler","handle":"Stif","userId":"344107857"},{"id":"cheesse","name":"Cheesse","handle":"CheeseOnToast","userId":"2197000"}],"tracks":[{"id":"track-1","title":"Celia Jiménez — Tema 3","artist":"Celia Jiménez · 2021","durationSec":312,"src":"./assets/aistudio/celia_jim_nez_2021_tema_3_0dc32f4b.mp3"},{"id":"track-2","title":"Castillos de Arena","artist":"Canción","durationSec":139,"src":"./assets/aistudio/castillos_de_arena_5dd5d697.mp3"},{"id":"track-3","title":"Mujer de Mi Tierra","artist":"Pasodoble 2026","durationSec":226,"src":"./assets/aistudio/Mujer_de_Mi_Tierra__Pasodoble_2026__ad7d1057.mp3"},{"id":"track-4","title":"Nunca Es Suficiente","artist":"Canción","durationSec":261,"src":"./assets/aistudio/nunca_es_suficiente_b39a5560.mp3"},{"id":"track-5","title":"Celia Jiménez — Telde 2025","artist":"Teatro Juan Ramón Jiménez","durationSec":225,"src":"./assets/aistudio/Celia_Jim_nez_Teatro_Municipal_Juan_Ram_n_Jim_nez_Telde_2025_ba470e88.mp3"},{"id":"track-6","title":"10 de Febrero de 2025","artist":"Canción","durationSec":226,"src":"./assets/aistudio/10_de_febrero_de_2025_5b8aadc8.mp3"}],"socials":[{"id":"facebook","label":"Facebook · DJ Amor Dulce","href":"https://www.facebook.com/djamordulce/"},{"id":"facebook","label":"Facebook · Radio Fusion","href":"https://www.facebook.com/radiofusionn1/"},{"id":"youtube","label":"YouTube · DJ Amor Dulce","href":"https://www.youtube.com/@djamordulce/videos"},{"id":"googleplay","label":"Google Play · Radio Fusion","href":"https://play.google.com/store/apps/details?id=r.fusion1&hl=es_419"},{"id":"tiktok","label":"TikTok · @turadio8","href":"https://www.tiktok.com/@turadio8"}],"palettes":[{"id":"rose","name":"Rosa Suave","swatch":"#d94d78","secondary":"#ffabc3","particleRgb":"248, 128, 166"},{"id":"gold","name":"Champán","swatch":"#cc881e","secondary":"#ffe28f","particleRgb":"242, 194, 86"},{"id":"lavender","name":"Bruma Lavanda","swatch":"#8442db","secondary":"#dbbaff","particleRgb":"198, 146, 255"},{"id":"azure","name":"Azul Perla","swatch":"#1c7ccc","secondary":"#94d6ff","particleRgb":"104, 196, 255"},{"id":"crimson","name":"Vino Terciopelo","swatch":"#c92649","secondary":"#ff8da4","particleRgb":"244, 102, 134"},{"id":"sage","name":"Salvia Lunar","swatch":"#228a68","secondary":"#86ebc9","particleRgb":"106, 224, 186"}],"copy":{"pageTitle":"DuLce — Galería de Fotos","colorsHeading":"Elige una paleta (6 colores)","modeLight":"Luz","modeNight":"Noche","galleryTitle":"La Galería","gallerySubtitle":"Un momento enmarcado en luz tranquila","prevSlide":"Anterior","nextSlide":"Siguiente","closeViewer":"Cerrar visor","notesTitle":"Notas Suaves","notesSubtitle":"Frases tranquilas reunidas junto a los marcos","saveHtml":"Guardar HTML","savingHtml":"Guardando...","saveZip":"Descargar ZIP","savingZip":"Preparando ZIP...","friendsTitle":"Amigos","friendsSubtitle":"Círculo especial","musicTitle":"Música","musicSubtitle":"Lista de canciones","playMusic":"Reproducir","pauseMusic":"Pausar","prevTrack":"Pista anterior","nextTrack":"Siguiente pista","muteMusic":"Silenciar","unmuteMusic":"Activar sonido","socialLabel":"Redes sociales"},"initialTheme":"gold","initialMode":"night"}</script>
 <script>
 (function(){
   const DATA = JSON.parse(document.getElementById('dulce-data').textContent);
@@ -659,8 +667,8 @@
   document.getElementById('hero-heart').innerHTML = SVGS.heart(13);
   document.getElementById('foot-ornament').innerHTML = SVGS.heart(13)+SVGS.butterfly(23)+SVGS.heart(13);
   document.getElementById('friends-heart').innerHTML = SVGS.heart(13);
-  document.getElementById('btn-light').innerHTML = SVGS.sun(13)+'<span>'+esc(COPY.modeLight)+'</span>';
-  document.getElementById('btn-night').innerHTML = SVGS.moonStar(13)+'<span>'+esc(COPY.modeNight)+'</span>';
+  document.getElementById('btn-light').innerHTML = SVGS.sun(13);
+  document.getElementById('btn-night').innerHTML = SVGS.moonStar(13);
   document.getElementById('notes-title').textContent = COPY.notesTitle;
   document.getElementById('notes-sub').textContent = COPY.notesSubtitle;
   document.getElementById('friends-title').textContent = COPY.friendsTitle;
@@ -728,12 +736,13 @@
 
   function renderGallery(){
     const g = document.getElementById('gallery-grid');
+    g.style.height = '100%';
     g.innerHTML = '';
     const p = DATA.photos[featuredIdx];
     const wrap = document.createElement('div');
     wrap.className = 'card-wrap single scroll-reveal scroll-reveal-left';
     wrap.innerHTML =
-      '<article class="card">' +
+      '<div class="card">' +
         '<button type="button" class="card-btn" aria-label="'+esc(p.title)+'">' +
           '<div class="shimmer-frame '+(p.frameVariant !== 'default' ? esc(p.frameVariant) : '')+'">' +
             '<div class="shimmer-inner"><div class="shimmer-media">' +
@@ -741,8 +750,7 @@
             '</div></div>' +
           '</div>' +
         '</button>' +
-        '<div class="card-meta">'+SVGS[p.accentSymbol](12)+'<span>'+esc(p.moment)+'</span><span>&middot;</span><span class="font-editorial card-title-inline">'+esc(p.title)+'</span></div>' +
-      '</article>';
+      '</div>';
     wrap.querySelector('.card-btn').onclick = () => { lbIdx = featuredIdx; openLightbox(); };
     g.appendChild(wrap);
   }
